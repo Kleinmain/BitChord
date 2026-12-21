@@ -2417,6 +2417,11 @@ class PlaybackService : MediaLibraryService() {
         cast = speakers,
         onShuffleRequest = ::toggleShuffleFromSession,
         onLockedRefusal = ::reportPartyLocked,
+        getCarArtist = {
+            // In the car, the line has to take the artist's place: Android Auto
+            // draws ARTIST, not the display subtitle the line normally rides in.
+            if (inCar && AppSettings.carLyrics.value) lastPublishedSubtitle?.takeIf { it.startsWith("♪ ") } else null
+        },
     ) { lastPublishedSubtitle }
 
     /**
@@ -9541,8 +9546,10 @@ class PlaybackService : MediaLibraryService() {
         val currentSong = exoPlayer.currentMediaItem?.toSong() ?: return
         val lines = serviceLyrics?.takeIf { serviceLyricsFor == currentSong.videoId }
         val pos = crossfade?.loopPositionMs() ?: exoPlayer.currentPosition
-        // In the car, a lyric line can only reach the screen as the now-playing
-        // subtitle, and only if the listener opted in: each line is a fresh
+        // In the car, a lyric line can only reach the screen through the
+        // now-playing metadata Android Auto draws (its artist line, see
+        // SessionPlayer.getCarArtist), and only if the listener opted in: each
+        // line is a fresh
         // now-playing update, and Android Auto redraws Now Playing and its queue
         // on each one, so a driver scrolling the queue was thrown back to the
         // top. Lyrics streaming on a car screen is the distraction its
@@ -9647,8 +9654,14 @@ class PlaybackService : MediaLibraryService() {
         private val onQueueUndoRouteChanged: () -> Unit,
         /** Flips the app's own shuffle — the queue edit in [QueueShuffle]. */
         private val onShuffleRequest: () -> Unit,
-        /** A locked listener's action was refused here; tell them why. */
+        /** @see PartySync.onLockedRefusal */
         private val onLockedRefusal: () -> Unit,
+        /**
+         * What a car draws under the title, when the lyric line should stand in
+         * there. Android Auto renders TITLE and ARTIST, not the display subtitle
+         * media3 maps [getSubtitle] to; see [PlaybackService.updateLyricSubtitle].
+         */
+        private val getCarArtist: () -> String?,
         private val getSubtitle: () -> String?,
     ) : ForwardingPlayer(player), CastSink {
 
@@ -10200,12 +10213,16 @@ class PlaybackService : MediaLibraryService() {
         override fun getMediaMetadata(): MediaMetadata {
             val base = wrappedPlayer.mediaMetadata
             // Nothing queued, nothing to caption: the last track's line stays with it.
-            val subtitle = getSubtitle()?.takeIf { wrappedPlayer.currentMediaItem != null }
-            return if (!subtitle.isNullOrBlank()) {
-                base.buildUpon().setSubtitle(subtitle).build()
-            } else {
-                base
-            }
+            val hasItem = wrappedPlayer.currentMediaItem != null
+            val subtitle = getSubtitle()?.takeIf { hasItem }
+            val carArtist = getCarArtist()?.takeIf { hasItem }
+            if (subtitle.isNullOrBlank() && carArtist.isNullOrBlank()) return base
+            return base.buildUpon().apply {
+                if (!subtitle.isNullOrBlank()) setSubtitle(subtitle)
+                // Replaces the artist only while a car draws it; the phone's
+                // surfaces get the line through the subtitle above.
+                if (!carArtist.isNullOrBlank()) setArtist(carArtist)
+            }.build()
         }
 
         override fun seekTo(mediaItemIndex: Int, positionMs: Long) {
