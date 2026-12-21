@@ -546,6 +546,8 @@ class PlaybackService : MediaLibraryService() {
                 .build(),
         )
         .build()
+        // The tile is a vector drawable; forCar hands it to the car as a JPEG.
+        .forCar()
     private val likedMutex = Mutex()
     private val LIKED_CACHE_TTL_MS = 60_000L
 
@@ -2687,7 +2689,11 @@ class PlaybackService : MediaLibraryService() {
         val favorite = if (!canLike(player?.currentMediaItem)) null else CommandButton.Builder(
             if (liked) CommandButton.ICON_STAR_FILLED else CommandButton.ICON_STAR_UNFILLED,
         )
-            .setCustomIconResId(if (liked) R.drawable.ic_notification_star_filled else R.drawable.ic_notification_star)
+            // The car draws the constant above itself; a custom resource reaches it
+            // only as a bitmap, and these are vector drawables.
+            .apply {
+                if (!forCar) setCustomIconResId(if (liked) R.drawable.ic_notification_star_filled else R.drawable.ic_notification_star)
+            }
             .setSessionCommand(favoriteCommand)
             .setSlots(CommandButton.SLOT_OVERFLOW)
             .setDisplayName(getString(if (liked) R.string.remove_from_liked else R.string.like))
@@ -2702,15 +2708,11 @@ class PlaybackService : MediaLibraryService() {
         )
             // The player's own crossed strands, as with the star above; Previous
             // and Next follow it through res/drawable-anydpi-v4/media3_icon_*.
-            // Android Auto dims only disabled buttons, so in the car "off" is the plain
-            // strands and "on" gains a dot, as other car media apps mark a toggle.
-            .setCustomIconResId(
-                when {
-                    forCar && shuffleEnabled -> R.drawable.ic_auto_shuffle_on
-                    forCar || shuffleEnabled -> R.drawable.ic_notification_shuffle
-                    else -> R.drawable.ic_notification_shuffle_off
-                },
-            )
+            // The car gets the constant only: custom resources reach it as bitmaps,
+            // and these are vector drawables, drawn there as empty squares.
+            .apply {
+                if (!forCar) setCustomIconResId(if (shuffleEnabled) R.drawable.ic_notification_shuffle else R.drawable.ic_notification_shuffle_off)
+            }
             .setSessionCommand(shuffleCommand)
             .setSlots(CommandButton.SLOT_OVERFLOW)
             .setDisplayName(getString(if (shuffleEnabled) R.string.shuffle_off else R.string.shuffle_on))

@@ -68,11 +68,18 @@ object CarArtwork {
      * The key standing in for a cover the car can't open itself, or null when it can: the URL
      * and its signature. That includes local covers: a download's `file://` art and
      * MediaStore's `content://` album art are this app's to read, not the head unit's.
+     *
+     * `android.resource://` is registered too, although the car can open the URI: most of
+     * those resources are vector drawables (compiled XML), and the head unit decodes
+     * artwork as a bitmap, so it drew them as empty squares. Coil here decodes them, and
+     * the provider hands the car the same square JPEG it hands for a cover.
      */
     fun register(url: String): String? {
-        val readable = url.startsWith("android.resource://") || url.contains(".carart/")
-        if (readable || !(url.startsWith("http://") || url.startsWith("https://") ||
-                url.startsWith("file://") || url.startsWith("content://") || url.startsWith(QR_PREFIX))
+        // Already one of ours: registering it again would wrap a wrapper.
+        if (url.contains(".carart/")) return null
+        if (!(url.startsWith("http://") || url.startsWith("https://") ||
+                url.startsWith("file://") || url.startsWith("content://") ||
+                url.startsWith("android.resource://") || url.startsWith(QR_PREFIX))
         ) return null
         return base64.encodeToString(url.toByteArray()) + "." + signature(url)
     }

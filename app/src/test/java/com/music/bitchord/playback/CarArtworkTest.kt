@@ -40,7 +40,10 @@ class CarArtworkTest {
 
     @Test
     fun `artwork the car can already open passes through`() {
-        assertNull(CarArtwork.register("android.resource://com.music.bitchord/2131230900"))
+        // Registered, unlike before: the car opens android.resource URIs but decodes
+        // them as bitmaps, and these resources are vector drawables.
+        val icon = "android.resource://com.music.bitchord/2131230900"
+        assertEquals(icon, CarArtwork.lookup(CarArtwork.register(icon)!!))
         assertNull(CarArtwork.register("content://com.music.bitchord.carart/abc"))
         assertNull(CarArtwork.register("javascript:alert(1)"))
     }
