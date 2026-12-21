@@ -1520,6 +1520,8 @@
     <string name="no_playlists_match">אין פלייליסטים שתואמים ל־“%1$s”</string>
     <string name="hide_lyrics_preview">הסתרת מילות השיר</string>
     <string name="hide_lyrics_preview_subtitle">מסתיר את שורת מילות השיר בנגן</string>
+    <string name="car_lyrics">הצגת מילות השיר על מסך הרכב</string>
+    <string name="car_lyrics_subtitle">מעביר את שורת מילות השיר הנוכחית למסך ההפעלה של Android Auto. עשוי לגרום לתור ברכב לקפוץ לראש.</string>
     <string name="show_total_duration">הצגת משך כולל</string>
     <string name="show_total_duration_subtitle">מציג את האורך המלא של השיר במקום הזמן שנותר</string>
     <string name="sleep_timer_fade_out">עמעום לפני השהיה</string>

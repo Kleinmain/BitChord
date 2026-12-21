@@ -1543,6 +1543,8 @@
     <string name="no_playlists_match">Нет плейлистов по запросу «%1$s»</string>
     <string name="hide_lyrics_preview">Скрыть текст</string>
     <string name="hide_lyrics_preview_subtitle">Скрывает строку текста в плеере</string>
+    <string name="car_lyrics">Показывать текст песни на экране автомобиля</string>
+    <string name="car_lyrics_subtitle">Передаёт текущую строку текста на экран воспроизведения Android Auto. Очередь в автомобиле может вернуться в начало.</string>
     <string name="show_total_duration">Показывать общую длительность</string>
     <string name="show_total_duration_subtitle">Показывает полную длительность трека вместо оставшегося времени</string>
     <string name="sleep_timer_fade_out">Затухание перед паузой</string>

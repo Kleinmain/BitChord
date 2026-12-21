@@ -1512,6 +1512,8 @@
     <string name="no_playlists_match">Aucune playlist ne correspond à « %1$s »</string>
     <string name="hide_lyrics_preview">Masquer les paroles</string>
     <string name="hide_lyrics_preview_subtitle">Masque la ligne de paroles dans le lecteur</string>
+    <string name="car_lyrics">Afficher les paroles sur l’écran de la voiture</string>
+    <string name="car_lyrics_subtitle">Diffuse la ligne de paroles en cours sur l’écran de lecture d’Android Auto. La file d’attente de la voiture peut revenir en haut.</string>
     <string name="show_total_duration">Afficher la durée totale</string>
     <string name="show_total_duration_subtitle">Affiche la durée complète du titre au lieu du temps restant</string>
     <string name="sleep_timer_fade_out">Fondu avant la pause</string>

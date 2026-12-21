@@ -1468,6 +1468,8 @@
     <string name="no_playlists_match">“%1$s” ile eşleşen çalma listesi yok</string>
     <string name="hide_lyrics_preview">Şarkı sözlerini gizle</string>
     <string name="hide_lyrics_preview_subtitle">Oynatıcıdaki şarkı sözü satırını gizler</string>
+    <string name="car_lyrics">Şarkı sözlerini araç ekranında göster</string>
+    <string name="car_lyrics_subtitle">Geçerli şarkı sözü satırını Android Auto’nun şimdi çalıyor ekranına aktarır. Aracın çalma listesi başa dönebilir.</string>
     <string name="show_total_duration">Toplam süreyi göster</string>
     <string name="show_total_duration_subtitle">Kalan süre yerine şarkının tam uzunluğunu gösterir</string>
     <string name="sleep_timer_fade_out">Duraklatmadan önce sesi azalt</string>

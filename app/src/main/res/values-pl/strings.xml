@@ -1551,6 +1551,8 @@
     <string name="no_playlists_match">Brak playlist pasujących do „%1$s”</string>
     <string name="hide_lyrics_preview">Ukryj tekst</string>
     <string name="hide_lyrics_preview_subtitle">Ukrywa wiersz tekstu w odtwarzaczu</string>
+    <string name="car_lyrics">Pokaż tekst piosenki na ekranie samochodu</string>
+    <string name="car_lyrics_subtitle">Przesyła bieżący wiersz tekstu do ekranu odtwarzania Android Auto. Może spowodować przeskoczenie kolejki samochodu na górę.</string>
     <string name="show_total_duration">Pokazuj całkowity czas</string>
     <string name="show_total_duration_subtitle">Pokazuje pełną długość utworu zamiast pozostałego czasu</string>
     <string name="sleep_timer_fade_out">Wyciszanie przed pauzą</string>

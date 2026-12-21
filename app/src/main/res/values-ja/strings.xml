@@ -1489,6 +1489,8 @@
     <string name="no_playlists_match">「%1$s」に一致するプレイリストはありません</string>
     <string name="hide_lyrics_preview">歌詞を非表示</string>
     <string name="hide_lyrics_preview_subtitle">プレーヤーの歌詞の行を非表示にします</string>
+    <string name="car_lyrics">車の画面に歌詞を表示</string>
+    <string name="car_lyrics_subtitle">現在の歌詞の行を Android Auto の再生画面に送信します。車のキューが先頭に戻る場合があります。</string>
     <string name="show_total_duration">合計時間を表示</string>
     <string name="show_total_duration_subtitle">残り時間の代わりに曲の長さを表示します</string>
     <string name="sleep_timer_fade_out">一時停止前にフェードアウト</string>

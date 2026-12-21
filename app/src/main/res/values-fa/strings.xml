@@ -387,6 +387,8 @@
     <string name="synced_lyrics_subtitle">کلمات را در پخش‌کننده هم‌زمان با خوانده شدن روشن می‌کند</string>
     <string name="hide_lyrics_preview">پنهان کردن پیش‌نمایش متن آهنگ</string>
     <string name="hide_lyrics_preview_subtitle">خط متن آهنگ را در صفحهٔ اصلی پخش‌کننده پنهان می‌کند</string>
+    <string name="car_lyrics">نمایش متن آهنگ روی صفحهٔ خودرو</string>
+    <string name="car_lyrics_subtitle">خط فعلی متن آهنگ را به صفحهٔ پخش Android Auto می‌فرستد. ممکن است صف پخش خودرو به ابتدا بازگردد.</string>
     <string name="lyrics_sources">منابع متن آهنگ</string>
     <string name="song_cache_limit">محدودیت حافظهٔ نهان آهنگ</string>
     <string name="clear_song_cache">پاک کردن حافظهٔ نهان آهنگ</string>

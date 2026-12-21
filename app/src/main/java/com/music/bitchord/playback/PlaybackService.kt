@@ -9581,7 +9581,9 @@ class PlaybackService : MediaLibraryService() {
             ) {
                 return
             }
-            if (carLyrics && lyricLine) lastCarLyricAt = now
+            // A track change (or a gap) publishes the artist line; the next
+            // song's first line should not wait out the previous one's throttle.
+            if (carLyrics) lastCarLyricAt = if (lyricLine) now else 0L
             lastPublishedSubtitle = subtitleText
             // The playlist metadata is only the trigger here: changing it makes the
             // session re-read SessionPlayer.getMediaMetadata, which carries the line.

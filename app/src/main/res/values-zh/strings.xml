@@ -1488,6 +1488,8 @@
     <string name="no_playlists_match">没有与“%1$s”匹配的播放列表</string>
     <string name="hide_lyrics_preview">隐藏歌词</string>
     <string name="hide_lyrics_preview_subtitle">隐藏播放器上的歌词行</string>
+    <string name="car_lyrics">在车载屏幕上显示歌词</string>
+    <string name="car_lyrics_subtitle">将当前歌词行推送到 Android Auto 的正在播放屏幕。可能导致车机播放队列跳回顶部。</string>
     <string name="show_total_duration">显示总时长</string>
     <string name="show_total_duration_subtitle">显示歌曲的完整时长，而不是剩余时间</string>
     <string name="sleep_timer_fade_out">暂停前淡出</string>

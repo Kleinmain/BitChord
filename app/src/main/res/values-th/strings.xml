@@ -1494,6 +1494,8 @@
     <string name="no_playlists_match">ไม่มีเพลย์ลิสต์ที่ตรงกับ “%1$s”</string>
     <string name="hide_lyrics_preview">ซ่อนเนื้อเพลง</string>
     <string name="hide_lyrics_preview_subtitle">ซ่อนบรรทัดเนื้อเพลงบนหน้าเครื่องเล่น</string>
+    <string name="car_lyrics">แสดงเนื้อเพลงบนหน้าจอรถ</string>
+    <string name="car_lyrics_subtitle">สตรีมบรรทัดเนื้อเพลงปัจจุบันไปยังหน้าจอกำลังเล่นของ Android Auto อาจทำให้คิวในรถเลื่อนกลับไปด้านบน</string>
     <string name="show_total_duration">แสดงความยาวทั้งหมด</string>
     <string name="show_total_duration_subtitle">แสดงความยาวเต็มของเพลงแทนเวลาที่เหลือ</string>
     <string name="sleep_timer_fade_out">ค่อยๆ ลดเสียงก่อนหยุดชั่วคราว</string>

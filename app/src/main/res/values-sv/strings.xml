@@ -1335,6 +1335,8 @@
     <string name="player_theme_legacy_subtitle">Tar tillbaka de svävande färgfläckarna bakom spelaren från v1.5</string>
     <string name="hide_lyrics_preview">Dölj förhandsvisning av låttext</string>
     <string name="hide_lyrics_preview_subtitle">Döljer låttextraden på spelarens huvudskärm</string>
+    <string name="car_lyrics">Visa låttext på bilens skärm</string>
+    <string name="car_lyrics_subtitle">Strömmar den aktuella textraden till Android Autos uppspelningsskärm. Kan göra att bilens kö hoppar tillbaka till toppen.</string>
     <string name="full_screen_detail_cover">Omslag i helskärm för album/spellistor</string>
     <string name="full_screen_detail_cover_subtitle">Låter album- och spellistomslag gå ut till sidans kanter i stället för ett inramat konvolut</string>
     <string name="show_total_duration">Visa total längd</string>

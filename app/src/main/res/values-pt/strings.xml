@@ -1516,6 +1516,8 @@
     <string name="no_playlists_match">Nenhuma playlist corresponde a “%1$s”</string>
     <string name="hide_lyrics_preview">Ocultar letra</string>
     <string name="hide_lyrics_preview_subtitle">Oculta a linha da letra no player</string>
+    <string name="car_lyrics">Mostrar letra no ecrã do carro</string>
+    <string name="car_lyrics_subtitle">Transmite a linha atual da letra para o ecrã de reprodução do Android Auto. Pode fazer a fila do carro saltar para o início.</string>
     <string name="show_total_duration">Mostrar duração total</string>
     <string name="show_total_duration_subtitle">Mostra a duração completa da música em vez do tempo restante</string>
     <string name="sleep_timer_fade_out">Diminuir o volume antes de pausar</string>

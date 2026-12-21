@@ -1428,6 +1428,8 @@
     <string name="no_playlists_match">Không có danh sách phát nào khớp với “%1$s”</string>
     <string name="hide_lyrics_preview">Ẩn lời bài hát</string>
     <string name="hide_lyrics_preview_subtitle">Ẩn dòng lời bài hát trên trình phát</string>
+    <string name="car_lyrics">Hiển thị lời bài hát trên màn hình xe</string>
+    <string name="car_lyrics_subtitle">Truyền dòng lời hiện tại đến màn hình đang phát của Android Auto. Có thể khiến hàng đợi trong xe nhảy về đầu.</string>
     <string name="show_total_duration">Hiện tổng thời lượng</string>
     <string name="show_total_duration_subtitle">Hiện toàn bộ thời lượng bài hát thay vì thời gian còn lại</string>
     <string name="sleep_timer_fade_out">Giảm dần âm lượng trước khi tạm dừng</string>

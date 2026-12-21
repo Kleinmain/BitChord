@@ -1488,6 +1488,8 @@
     <string name="no_playlists_match">Tidak ada playlist yang cocok dengan “%1$s”</string>
     <string name="hide_lyrics_preview">Sembunyikan lirik</string>
     <string name="hide_lyrics_preview_subtitle">Menyembunyikan baris lirik di pemutar</string>
+    <string name="car_lyrics">Tampilkan lirik di layar mobil</string>
+    <string name="car_lyrics_subtitle">Mengalirkan baris lirik saat ini ke layar pemutaran Android Auto. Dapat membuat antrean mobil melompat ke atas.</string>
     <string name="show_total_duration">Tampilkan durasi total</string>
     <string name="show_total_duration_subtitle">Menampilkan durasi penuh lagu, bukan sisa waktu</string>
     <string name="sleep_timer_fade_out">Pelankan sebelum jeda</string>

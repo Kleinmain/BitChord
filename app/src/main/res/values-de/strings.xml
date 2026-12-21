@@ -1511,6 +1511,8 @@
     <string name="no_playlists_match">Keine Playlists für „%1$s“</string>
     <string name="hide_lyrics_preview">Songtext ausblenden</string>
     <string name="hide_lyrics_preview_subtitle">Blendet die Songtextzeile im Player aus</string>
+    <string name="car_lyrics">Songtext im Auto anzeigen</string>
+    <string name="car_lyrics_subtitle">Überträgt die aktuelle Songtextzeile auf den Android-Auto-Bildschirm „Wiedergabe“. Kann dazu führen, dass die Warteschlange des Autos nach oben springt.</string>
     <string name="show_total_duration">Gesamtdauer anzeigen</string>
     <string name="show_total_duration_subtitle">Zeigt die volle Länge des Songs statt der Restzeit</string>
     <string name="sleep_timer_fade_out">Vor dem Pausieren ausblenden</string>
