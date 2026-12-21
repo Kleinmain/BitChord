@@ -421,6 +421,8 @@
     <string name="synced_lyrics_subtitle">Lights up the words on the player as they’re sung</string>
     <string name="hide_lyrics_preview">Hide Lyrics Preview</string>
     <string name="hide_lyrics_preview_subtitle">Hides the lyrics line on the main player screen</string>
+    <string name="car_lyrics">Show lyrics on car display</string>
+    <string name="car_lyrics_subtitle">Streams the current lyric line to Android Auto\u2019s now playing screen. May make the car\u2019s queue jump back to the top.</string>
     <string name="lyrics_sources">Lyrics sources</string>
     <string name="song_cache_limit">Song cache limit</string>
     <string name="clear_song_cache">Clear song cache</string>

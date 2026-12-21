@@ -283,6 +283,7 @@ fun SettingsScreen(
     val playerTheme by AppSettings.playerTheme.collectAsStateWithLifecycle()
     val syncedLyrics by AppSettings.syncedLyrics.collectAsStateWithLifecycle()
     val hideLyricsPreview by AppSettings.hideLyricsPreview.collectAsStateWithLifecycle()
+    val carLyrics by AppSettings.carLyrics.collectAsStateWithLifecycle()
     val lyricsSources by AppSettings.lyricsSources.collectAsStateWithLifecycle()
     val translationLanguage by AppSettings.translationLanguage.collectAsStateWithLifecycle()
     val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
@@ -1559,6 +1560,23 @@ fun SettingsScreen(
             // sources are third-party services being reached on the user's
             // connection — which is the part worth being able to narrow.
             if (syncedLyrics) {
+                // A car can only ever show one line of text, in the now playing
+                // template's second line, so this is the whole feature there.
+                val carLyricsTitle = stringResource(R.string.car_lyrics)
+                row(carLyricsTitle, "lyrics", "car", "android auto") {
+                    SettingsRow(
+                        icon = SfIcons.Notes,
+                        title = carLyricsTitle,
+                        subtitle = stringResource(R.string.car_lyrics_subtitle),
+                        trailing = {
+                            IosSwitch(
+                                checked = carLyrics,
+                                onCheckedChange = AppSettings::setCarLyrics,
+                            )
+                        },
+                        onClick = { AppSettings.setCarLyrics(!carLyrics) },
+                    )
+                }
                 val lyricsBlurTitle = stringResource(R.string.blur_unfocused_lyrics)
                 row(lyricsBlurTitle, "lyrics", "blur") {
                     SettingsRow(

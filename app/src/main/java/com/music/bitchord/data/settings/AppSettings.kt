@@ -765,6 +765,16 @@ object AppSettings {
      */
     val syncedLyrics = MutableStateFlow(true)
 
+    /**
+     * Keep streaming the synced lyric line to a connected car's now-playing
+     * screen. Off by default: every line is a now-playing update, and Android
+     * Auto redraws Now Playing and its queue on each one, so a driver scrolling
+     * the queue is thrown back to the top. That second line is the only place
+     * a car can show lyrics at all — car media apps get Google's templates,
+     * not their own UI. See updateLyricSubtitle in PlaybackService.
+     */
+    val carLyrics = MutableStateFlow(false)
+
     /** The databases [syncedLyrics] may ask. Empty is the same as off. */
     val lyricsSources = MutableStateFlow(LyricsSource.offered.toSet())
 
@@ -1347,6 +1357,7 @@ object AppSettings {
             )
         }.getOrDefault(LastPlayerScreen.MAIN)
         syncedLyrics.value = prefs.getBoolean(KEY_SYNCED_LYRICS, true)
+        carLyrics.value = prefs.getBoolean(KEY_CAR_LYRICS, false)
         lyricsSources.value = readLyricsSources()
         lyricsSourceOrder.value = readLyricsSourceOrder()
         prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
@@ -1961,6 +1972,11 @@ object AppSettings {
     fun setSyncedLyrics(value: Boolean) {
         syncedLyrics.value = value
         prefs.edit().putBoolean(KEY_SYNCED_LYRICS, value).apply()
+    }
+
+    fun setCarLyrics(value: Boolean) {
+        carLyrics.value = value
+        prefs.edit().putBoolean(KEY_CAR_LYRICS, value).apply()
     }
 
     fun setLyricsSources(value: Set<LyricsSource>) {
@@ -2810,6 +2826,7 @@ object AppSettings {
     private const val KEY_LEGACY_MESH_GRADIENT = "legacy_mesh_gradient"
     private const val KEY_LAST_PLAYER_SCREEN = "last_player_screen"
     private const val KEY_SYNCED_LYRICS = "synced_lyrics"
+    private const val KEY_CAR_LYRICS = "car_lyrics"
     private const val KEY_LYRICS_SOURCES = "lyrics_sources"
     private const val KEY_LYRICS_SOURCES_SEEN = "lyrics_sources_seen"
     private const val KEY_LYRICS_SOURCE_ORDER = "lyrics_source_order"

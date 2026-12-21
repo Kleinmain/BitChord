@@ -1227,6 +1227,8 @@ class PlaybackService : MediaLibraryService() {
     /** The song [serviceLyrics] belong to: the previous track's lines never time against the next one. */
     private var serviceLyricsFor: String? = null
     private var lastPublishedSubtitle: String? = null
+    /** When a lyric line last went to a car's screen; see [updateLyricSubtitle]. */
+    private var lastCarLyricAt = 0L
     private var lyricsTickerJob: Job? = null
 
     /**
@@ -9539,13 +9541,16 @@ class PlaybackService : MediaLibraryService() {
         val currentSong = exoPlayer.currentMediaItem?.toSong() ?: return
         val lines = serviceLyrics?.takeIf { serviceLyricsFor == currentSong.videoId }
         val pos = crossfade?.loopPositionMs() ?: exoPlayer.currentPosition
-        // Not while a car is connected. Each line is a fresh now-playing update, every
-        // couple of seconds, and Android Auto redraws Now Playing and its queue on each
-        // one: a driver scrolling the queue was thrown back to the top. Lyrics streaming
-        // on a car screen is the distraction its guidelines ask apps to avoid anyway.
-        // The lock screen and notification read the same session, so they show the artist
-        // too while a car is connected, and the lyric line again once it's gone.
-        val subtitleText = if (!inCar && lines != null && lines.isNotEmpty() && AppSettings.syncedLyrics.value) {
+        // In the car, a lyric line can only reach the screen as the now-playing
+        // subtitle, and only if the listener opted in: each line is a fresh
+        // now-playing update, and Android Auto redraws Now Playing and its queue
+        // on each one, so a driver scrolling the queue was thrown back to the
+        // top. Lyrics streaming on a car screen is the distraction its
+        // guidelines ask apps to avoid anyway, which is why carLyrics defaults
+        // off. The lock screen and notification read the same session, so they
+        // show the artist too while a car is connected unless it is on.
+        val carLyrics = inCar && AppSettings.carLyrics.value
+        val subtitleText = if ((!inCar || carLyrics) && lines != null && lines.isNotEmpty() && AppSettings.syncedLyrics.value) {
             val idx = lines.indexOfLast { it.timeMs <= pos }
             val currentLine = lines.getOrNull(idx)
             if (currentLine != null && !currentLine.isGap && currentLine.text.isNotBlank()) {
@@ -9565,6 +9570,18 @@ class PlaybackService : MediaLibraryService() {
         // metadata, so a crossfade, a Revert or an output rebuild hands the session a stale
         // queue title even when the subtitle (in a car, the artist) hasn't moved.
         if (subtitleText != lastPublishedSubtitle || exoPlayer.playlistMetadata != wanted) {
+            // A line change in the car is still a now-playing update, and every one
+            // resets the queue list a driver may be scrolling. The opt-in keeps the
+            // lines coming but spaces them out; the phone's surfaces are never
+            // throttled. Skipping here is safe: the ticker asks again in 500ms.
+            val lyricLine = subtitleText.startsWith("♪ ")
+            val now = SystemClock.elapsedRealtime()
+            if (carLyrics && lyricLine && subtitleText != lastPublishedSubtitle &&
+                now - lastCarLyricAt < CAR_LYRICS_MIN_INTERVAL_MS
+            ) {
+                return
+            }
+            if (carLyrics && lyricLine) lastCarLyricAt = now
             lastPublishedSubtitle = subtitleText
             // The playlist metadata is only the trigger here: changing it makes the
             // session re-read SessionPlayer.getMediaMetadata, which carries the line.
@@ -11915,6 +11932,11 @@ class PlaybackService : MediaLibraryService() {
         const val MEDIA_PARTY_LISTENERS_ID = "party_listeners"
         const val PARTY_LEAVE_CONFIRM_MS = 4_000L
         const val PARTY_LOCKED_REPORT_INTERVAL_MS = 5_000L
+        /**
+         * The car lyrics opt-in still spaces its now-playing updates: each one
+         * resets the queue list on Android Auto; see [updateLyricSubtitle].
+         */
+        const val CAR_LYRICS_MIN_INTERVAL_MS = 4_000L
         const val SIGN_IN_PROMPT_INTERVAL_MS = 60_000L
         /** How long a failed fetch is trusted before trying again. */
         const val FAILURE_MEMO_MS = 15_000L
