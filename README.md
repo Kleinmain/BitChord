@@ -77,6 +77,7 @@
 - **System equalizer** integration.
 - **Bit-perfect USB exclusive output** — sends lossless tracks to a USB DAC unchanged, at each track's own rate and bit depth. Thanks to [Mornye](https://github.com/mornyeapp/Mornye) for the reference.
 - **Stats for nerds** — codec, bit depth, sample rate, and more on the now-playing screen.
+- **Lyrics on the car display (opt-in)** — streams the current synced lyric line to Android Auto's now-playing screen.
 
     </td>
   </tr>
